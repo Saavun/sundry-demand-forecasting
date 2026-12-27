@@ -1,4 +1,4 @@
-"""Make a year of synthetic weekly sales, scaled to published hotel averages."""
+"""Make three years of synthetic weekly sales, scaled to published hotel averages."""
 import csv
 import math
 import random
@@ -26,7 +26,7 @@ def poisson(rng, mean):
     return k
 
 
-def rows(weeks=52, seed=7):
+def rows(weeks=156, seed=7):
     rng = random.Random(seed)
     for week in range(1, weeks + 1):
         regular = rng.randint(180, 420)

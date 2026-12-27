@@ -25,8 +25,15 @@ if (typeof document !== 'undefined') {
     $('rows').append(tr);
     return { id, tr, category, stock: tr.querySelector('input') };
   });
-  $('favorites').innerHTML = DEMO.favorites
-    .map((f) => `<li><small>${f.category}</small><b>${f.label}</b><small>${f.sold} sold</small></li>`).join('');
+  const month = $('month');
+  month.innerHTML = DEMO.favorites.map((f, i) => `<option value="${i}">${f.month}</option>`).join('');
+  month.value = DEMO.favorites.length - 1;
+  const showFavorites = () => {
+    $('favorites').innerHTML = DEMO.favorites[month.value].top
+      .map((f) => `<li><small>${f.category}</small><b>${f.label}</b><small>${f.sold} sold</small></li>`).join('');
+  };
+  month.addEventListener('change', showFavorites);
+  showFavorites();
   const filters = ['All', ...new Set(DEMO.items.map((i) => i.category))];
   filters.forEach((name) => {
     const b = document.createElement('button');

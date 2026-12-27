@@ -1,24 +1,304 @@
 const DEMO = {
  "favorites": [
   {
-   "category": "Sodas",
-   "label": "Coca-Cola",
-   "sold": 11
+   "month": "Jan",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Diet Coke",
+     "sold": 10
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 18
+    },
+    {
+     "category": "Chips",
+     "label": "Lay's Classic",
+     "sold": 16
+    },
+    {
+     "category": "Candy",
+     "label": "Snickers",
+     "sold": 11
+    }
+   ]
   },
   {
-   "category": "Energy drinks",
-   "label": "Red Bull",
-   "sold": 51
+   "month": "Feb",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 10
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 20
+    },
+    {
+     "category": "Chips",
+     "label": "Doritos Nacho Cheese",
+     "sold": 10
+    },
+    {
+     "category": "Candy",
+     "label": "Snickers",
+     "sold": 10
+    }
+   ]
   },
   {
-   "category": "Chips",
-   "label": "Doritos Nacho Cheese",
-   "sold": 23
+   "month": "Mar",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 9
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 28
+    },
+    {
+     "category": "Chips",
+     "label": "Doritos Nacho Cheese",
+     "sold": 14
+    },
+    {
+     "category": "Candy",
+     "label": "M&M's Peanut",
+     "sold": 10
+    }
+   ]
   },
   {
-   "category": "Candy",
-   "label": "Snickers",
-   "sold": 11
+   "month": "Apr",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 11
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 25
+    },
+    {
+     "category": "Chips",
+     "label": "Cheetos Crunchy",
+     "sold": 7
+    },
+    {
+     "category": "Candy",
+     "label": "Snickers",
+     "sold": 10
+    }
+   ]
+  },
+  {
+   "month": "May",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 11
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Sugarfree",
+     "sold": 10
+    },
+    {
+     "category": "Chips",
+     "label": "Doritos Nacho Cheese",
+     "sold": 11
+    },
+    {
+     "category": "Candy",
+     "label": "Snickers",
+     "sold": 5
+    }
+   ]
+  },
+  {
+   "month": "Jun",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 16
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 25
+    },
+    {
+     "category": "Chips",
+     "label": "Cheetos Crunchy",
+     "sold": 12
+    },
+    {
+     "category": "Candy",
+     "label": "Reese's Cups",
+     "sold": 8
+    }
+   ]
+  },
+  {
+   "month": "Jul",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Sprite",
+     "sold": 8
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 17
+    },
+    {
+     "category": "Chips",
+     "label": "Doritos Cool Ranch",
+     "sold": 10
+    },
+    {
+     "category": "Candy",
+     "label": "M&M's Peanut",
+     "sold": 10
+    }
+   ]
+  },
+  {
+   "month": "Aug",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 7
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 12
+    },
+    {
+     "category": "Chips",
+     "label": "Doritos Nacho Cheese",
+     "sold": 8
+    },
+    {
+     "category": "Candy",
+     "label": "Reese's Cups",
+     "sold": 5
+    }
+   ]
+  },
+  {
+   "month": "Sep",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 8
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 13
+    },
+    {
+     "category": "Chips",
+     "label": "Lay's Classic",
+     "sold": 13
+    },
+    {
+     "category": "Candy",
+     "label": "M&M's Peanut",
+     "sold": 8
+    }
+   ]
+  },
+  {
+   "month": "Oct",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 9
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 20
+    },
+    {
+     "category": "Chips",
+     "label": "Doritos Nacho Cheese",
+     "sold": 10
+    },
+    {
+     "category": "Candy",
+     "label": "Reese's Cups",
+     "sold": 9
+    }
+   ]
+  },
+  {
+   "month": "Nov",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Coca-Cola",
+     "sold": 11
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 18
+    },
+    {
+     "category": "Chips",
+     "label": "Doritos Nacho Cheese",
+     "sold": 11
+    },
+    {
+     "category": "Candy",
+     "label": "M&M's Peanut",
+     "sold": 10
+    }
+   ]
+  },
+  {
+   "month": "Dec",
+   "top": [
+    {
+     "category": "Sodas",
+     "label": "Dr Pepper",
+     "sold": 11
+    },
+    {
+     "category": "Energy drinks",
+     "label": "Red Bull Original",
+     "sold": 32
+    },
+    {
+     "category": "Chips",
+     "label": "Doritos Cool Ranch",
+     "sold": 13
+    },
+    {
+     "category": "Candy",
+     "label": "Reese's Cups",
+     "sold": 16
+    }
+   ]
   }
  ],
  "safety": 1.0,
@@ -45,6 +325,13 @@ const DEMO = {
    "category": "Sodas"
   },
   {
+   "id": "coke_zero",
+   "label": "Coke Zero",
+   "shelf": 90,
+   "pack": 24,
+   "category": "Sodas"
+  },
+  {
    "id": "sprite",
    "label": "Sprite",
    "shelf": 180,
@@ -59,15 +346,50 @@ const DEMO = {
    "category": "Sodas"
   },
   {
+   "id": "mtn_dew",
+   "label": "Mountain Dew",
+   "shelf": 180,
+   "pack": 24,
+   "category": "Sodas"
+  },
+  {
    "id": "red_bull",
-   "label": "Red Bull",
+   "label": "Red Bull Original",
+   "shelf": 180,
+   "pack": 24,
+   "category": "Energy drinks"
+  },
+  {
+   "id": "red_bull_sf",
+   "label": "Red Bull Sugarfree",
+   "shelf": 180,
+   "pack": 24,
+   "category": "Energy drinks"
+  },
+  {
+   "id": "red_bull_watermelon",
+   "label": "Red Bull Watermelon",
    "shelf": 180,
    "pack": 24,
    "category": "Energy drinks"
   },
   {
    "id": "monster",
-   "label": "Monster",
+   "label": "Monster Original",
+   "shelf": 180,
+   "pack": 24,
+   "category": "Energy drinks"
+  },
+  {
+   "id": "monster_ultra",
+   "label": "Monster Zero Ultra",
+   "shelf": 180,
+   "pack": 24,
+   "category": "Energy drinks"
+  },
+  {
+   "id": "monster_mango",
+   "label": "Monster Mango Loco",
    "shelf": 180,
    "pack": 24,
    "category": "Energy drinks"
@@ -80,6 +402,20 @@ const DEMO = {
    "category": "Chips"
   },
   {
+   "id": "lays_bbq",
+   "label": "Lay's Barbecue",
+   "shelf": 60,
+   "pack": 64,
+   "category": "Chips"
+  },
+  {
+   "id": "lays_sco",
+   "label": "Lay's Sour Cream & Onion",
+   "shelf": 60,
+   "pack": 64,
+   "category": "Chips"
+  },
+  {
    "id": "doritos",
    "label": "Doritos Nacho Cheese",
    "shelf": 60,
@@ -87,8 +423,22 @@ const DEMO = {
    "category": "Chips"
   },
   {
+   "id": "doritos_ranch",
+   "label": "Doritos Cool Ranch",
+   "shelf": 60,
+   "pack": 64,
+   "category": "Chips"
+  },
+  {
    "id": "cheetos",
    "label": "Cheetos Crunchy",
+   "shelf": 60,
+   "pack": 64,
+   "category": "Chips"
+  },
+  {
+   "id": "cheetos_hot",
+   "label": "Cheetos Flamin' Hot",
    "shelf": 60,
    "pack": 64,
    "category": "Chips"
@@ -159,99 +509,149 @@ const DEMO = {
  ],
  "model": {
   "water": {
-   "regular": 0.051930545423355005,
-   "school": 0.040331474423585034,
-   "sd": 4.178384372397888
+   "regular": 0.049245771604848936,
+   "school": 0.04866605833788493,
+   "sd": 3.921146131158614
   },
   "coke": {
-   "regular": 0.008657000899962072,
-   "school": 0.005422752293293323,
-   "sd": 1.9402504280171218
+   "regular": 0.007057493466587787,
+   "school": 0.0010591995891124576,
+   "sd": 1.4513578064792871
   },
   "diet_coke": {
-   "regular": 0.005290294200583306,
-   "school": 0.004839157101430834,
-   "sd": 1.2064292337620377
+   "regular": 0.004773683275769086,
+   "school": 0.002906344237754499,
+   "sd": 1.2682740029795319
+  },
+  "coke_zero": {
+   "regular": 0.0018315857930478229,
+   "school": 0.0017969328172833625,
+   "sd": 0.746552045219246
   },
   "sprite": {
-   "regular": 0.003913764317701819,
-   "school": 0.007193064327938967,
-   "sd": 1.329816958248504
+   "regular": 0.004281252016871674,
+   "school": 0.0030011774573463984,
+   "sd": 1.1757730649129863
   },
   "dr_pepper": {
-   "regular": 0.004859400100468833,
-   "school": -0.004399159661585882,
-   "sd": 1.0404256620835506
+   "regular": 0.003235670735889026,
+   "school": 0.006758016702452117,
+   "sd": 1.1108144883098998
+  },
+  "mtn_dew": {
+   "regular": 0.002111956861686186,
+   "school": 0.0022599190164798943,
+   "sd": 0.7466300394440771
   },
   "red_bull": {
-   "regular": 0.0252796202408326,
-   "school": 0.09144450765270894,
-   "sd": 2.9990500414004497
+   "regular": 0.013546472725674646,
+   "school": 0.03112936632502629,
+   "sd": 2.3925637564741584
+  },
+  "red_bull_sf": {
+   "regular": 0.006075885882548757,
+   "school": 0.024302812064998763,
+   "sd": 1.463060680922042
+  },
+  "red_bull_watermelon": {
+   "regular": 0.0037744472298900274,
+   "school": 0.014613105122276454,
+   "sd": 1.2138875429628213
   },
   "monster": {
-   "regular": 0.015508106280966504,
-   "school": 0.05724063810552708,
-   "sd": 2.1916044393074787
+   "regular": 0.009013727923021355,
+   "school": 0.02763071975198597,
+   "sd": 1.7889798007579156
+  },
+  "monster_ultra": {
+   "regular": 0.006056725653431892,
+   "school": 0.029077668889045744,
+   "sd": 1.5501904929119994
+  },
+  "monster_mango": {
+   "regular": 0.005019648366833011,
+   "school": 0.010436240760000796,
+   "sd": 1.3266636549371007
   },
   "lays": {
-   "regular": 0.011111241637073213,
-   "school": 0.013860257320079531,
-   "sd": 2.13218883911149
+   "regular": 0.006617848465102202,
+   "school": 0.0058345584039615865,
+   "sd": 1.4953698241656368
+  },
+  "lays_bbq": {
+   "regular": 0.003918490002161854,
+   "school": 0.004122291516665731,
+   "sd": 1.1081924983043163
+  },
+  "lays_sco": {
+   "regular": 0.003244753110764136,
+   "school": 0.004950058370297229,
+   "sd": 1.064708419099582
   },
   "doritos": {
-   "regular": 0.01440856711644018,
-   "school": 0.013959188508818563,
-   "sd": 1.7577108557643923
+   "regular": 0.007248608946904441,
+   "school": 0.008710918199067488,
+   "sd": 1.432983242998548
+  },
+  "doritos_ranch": {
+   "regular": 0.004654931553255292,
+   "school": 0.0077443943301472185,
+   "sd": 1.2539003618456825
   },
   "cheetos": {
-   "regular": 0.007592769424917058,
-   "school": 0.010038547930553742,
-   "sd": 1.9029779894689132
+   "regular": 0.004653385828219438,
+   "school": 0.0051393547262895715,
+   "sd": 1.281887429885872
+  },
+  "cheetos_hot": {
+   "regular": 0.0032548601112110977,
+   "school": 0.0066747426939949344,
+   "sd": 1.0102282038834012
   },
   "snickers": {
-   "regular": 0.005882736601280853,
-   "school": 0.014832396189637755,
-   "sd": 1.4568715214388774
+   "regular": 0.005375803314878662,
+   "school": 0.019688744308833408,
+   "sd": 1.3559566241337269
   },
   "mms": {
-   "regular": 0.006015951095845856,
-   "school": 0.012343196707943637,
-   "sd": 1.4680127905453952
+   "regular": 0.005877131356848197,
+   "school": 0.015986603287385555,
+   "sd": 1.3504125809598284
   },
   "reeses": {
-   "regular": 0.004450871139510579,
-   "school": 0.004489892714125121,
-   "sd": 1.313021837041424
+   "regular": 0.004328301043082706,
+   "school": 0.018443045163254252,
+   "sd": 1.2683955492581434
   },
   "skittles": {
-   "regular": 0.0030209340512794393,
-   "school": 0.007023627947952419,
-   "sd": 0.9106557606973302
+   "regular": 0.0024299831022239894,
+   "school": 0.009168689407297948,
+   "sd": 0.9414236661673239
   },
   "ice_cream": {
-   "regular": 0.007818301734997143,
-   "school": 0.03423533619560348,
-   "sd": 1.7791749266266161
+   "regular": 0.008167387160493162,
+   "school": 0.028770893971377193,
+   "sd": 1.6819670496498982
   },
   "hot_pocket": {
-   "regular": 0.007462724404902225,
-   "school": 0.00019125197697508544,
-   "sd": 1.5778337261430486
+   "regular": 0.0076672709147463875,
+   "school": 0.005211058191484191,
+   "sd": 1.5111951747312193
   },
   "instant_noodles": {
-   "regular": 0.007385540252097153,
-   "school": 0.0015815583883458928,
-   "sd": 1.2831444477994232
+   "regular": 0.007181631503121064,
+   "school": 0.0066394886977325625,
+   "sd": 1.4836417327044167
   },
   "frozen_pizza": {
-   "regular": 0.0076237698016258905,
-   "school": 0.012302663963045055,
-   "sd": 1.2198721258261347
+   "regular": 0.0072285686812320294,
+   "school": 0.007211078677982554,
+   "sd": 1.4928429431855277
   },
   "salad": {
-   "regular": 0.009055243935092775,
-   "school": 0.0018924476664732442,
-   "sd": 1.5234494529018408
+   "regular": 0.007964317980967911,
+   "school": -0.00035791235056734696,
+   "sd": 1.5889814310064807
   }
  }
 };

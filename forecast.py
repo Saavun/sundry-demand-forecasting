@@ -25,15 +25,25 @@ OTHER_SHARE = 0.034
 # Shelf lives and box sizes come from the sources in README.md.
 CATALOG = {
     "water": ("Bottled water", "Water", 1.0, 547, 24),
-    "coke": ("Coca-Cola", "Sodas", 0.4, 180, 24),
+    "coke": ("Coca-Cola", "Sodas", 0.3, 180, 24),
     "diet_coke": ("Diet Coke", "Sodas", 0.2, 90, 24),
-    "sprite": ("Sprite", "Sodas", 0.2, 180, 24),
-    "dr_pepper": ("Dr Pepper", "Sodas", 0.2, 180, 24),
-    "red_bull": ("Red Bull", "Energy drinks", 0.6, 180, 24),
-    "monster": ("Monster", "Energy drinks", 0.4, 180, 24),
-    "lays": ("Lay's Classic", "Chips", 0.35, 60, 64),
-    "doritos": ("Doritos Nacho Cheese", "Chips", 0.4, 60, 64),
-    "cheetos": ("Cheetos Crunchy", "Chips", 0.25, 60, 64),
+    "coke_zero": ("Coke Zero", "Sodas", 0.1, 90, 24),
+    "sprite": ("Sprite", "Sodas", 0.15, 180, 24),
+    "dr_pepper": ("Dr Pepper", "Sodas", 0.15, 180, 24),
+    "mtn_dew": ("Mountain Dew", "Sodas", 0.1, 180, 24),
+    "red_bull": ("Red Bull Original", "Energy drinks", 0.3, 180, 24),
+    "red_bull_sf": ("Red Bull Sugarfree", "Energy drinks", 0.15, 180, 24),
+    "red_bull_watermelon": ("Red Bull Watermelon", "Energy drinks", 0.1, 180, 24),
+    "monster": ("Monster Original", "Energy drinks", 0.2, 180, 24),
+    "monster_ultra": ("Monster Zero Ultra", "Energy drinks", 0.15, 180, 24),
+    "monster_mango": ("Monster Mango Loco", "Energy drinks", 0.1, 180, 24),
+    "lays": ("Lay's Classic", "Chips", 0.2, 60, 64),
+    "lays_bbq": ("Lay's Barbecue", "Chips", 0.1, 60, 64),
+    "lays_sco": ("Lay's Sour Cream & Onion", "Chips", 0.1, 60, 64),
+    "doritos": ("Doritos Nacho Cheese", "Chips", 0.2, 60, 64),
+    "doritos_ranch": ("Doritos Cool Ranch", "Chips", 0.15, 60, 64),
+    "cheetos": ("Cheetos Crunchy", "Chips", 0.15, 60, 64),
+    "cheetos_hot": ("Cheetos Flamin' Hot", "Chips", 0.1, 60, 64),
     "snickers": ("Snickers", "Candy", 0.3, 365, 48),
     "mms": ("M&M's Peanut", "Candy", 0.3, 365, 48),
     "reeses": ("Reese's Cups", "Candy", 0.25, 365, 36),
@@ -77,14 +87,23 @@ def fit(history):
     return model
 
 
-def favorites(history, weeks=4):
-    """Top seller in each category over the last few weeks of the history."""
-    sold = {item: sum(row[item] for row in history[-weeks:]) for item in ITEMS}
-    top = {}
-    for category in FAVORITE_CATEGORIES:
-        item = max((k for k in ITEMS if CATALOG[k][1] == category), key=sold.get)
-        top[category] = (CATALOG[item][0], sold[item])
-    return top
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+WEEKS_IN_MONTH = (4, 4, 5) * 4  # retail calendar: 52 weeks
+
+
+def favorites(history):
+    """Top seller in each category for every month of the simulated year."""
+    result, history, start = [], history[-52:], 0
+    for month, weeks in zip(MONTHS, WEEKS_IN_MONTH):
+        rows = history[start:start + weeks]
+        start += weeks
+        sold = {item: sum(row[item] for row in rows) for item in ITEMS}
+        top = {}
+        for category in FAVORITE_CATEGORIES:
+            item = max((k for k in ITEMS if CATALOG[k][1] == category), key=sold.get)
+            top[category] = (CATALOG[item][0], sold[item])
+        result.append((month, top))
+    return result
 
 
 def recommend(model, regular, school, on_hand=None):
@@ -126,11 +145,11 @@ def main():
         note = "  COULD EXPIRE FIRST" if r["may_expire"] else ""
         if r["short_dated"]:
             note += "  (short-dated: buy a smaller pack)" if r["box_days"] and r["box_days"] > 7 else "  (short-dated: top up midweek)"
-        print(f'{r["label"]:<21} forecast {r["forecast"]:>4}   order {r["boxes"]:>2} box(es) of {r["pack"]:<2} = {r["units"]:>4}   1 box lasts {lasts}{note}')
+        print(f'{r["label"]:<25} forecast {r["forecast"]:>4}   order {r["boxes"]:>2} box(es) of {r["pack"]:<2} = {r["units"]:>4}   1 box lasts {lasts}{note}')
 
-    print("\nMost popular this month (last 4 weeks of simulated sales):")
-    for category, (label, sold) in favorites(history).items():
-        print(f"  {category:<14} {label} ({sold} sold)")
+    print("\nMost popular each month (simulated sales, not real purchases):")
+    for month, top in favorites(history):
+        print(f"  {month}  " + " | ".join(f"{label} ({sold})" for label, sold in top.values()))
 
 
 if __name__ == "__main__":
