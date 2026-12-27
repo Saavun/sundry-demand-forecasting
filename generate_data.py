@@ -4,14 +4,13 @@ import math
 import random
 from pathlib import Path
 
-from forecast import ITEMS, ITEMS_PER_ROOM_NIGHT, SHARE
+from forecast import CATALOG, ITEMS, ITEMS_PER_ROOM_NIGHT, SHARE
 
 # No published figure exists for school groups, so these multipliers on the
 # regular-guest rate are estimates.
-SCHOOL_MULTIPLIER = {
-    "ice_cream": 4.0, "energy_drink": 3.5, "candy": 3.5, "hot_pocket": 0.4,
-    "instant_noodles": 0.5, "frozen_pizza": 0.4, "salad": 0.2,
-}
+SCHOOL_BY_CATEGORY = {"Water": 1.0, "Sodas": 1.0, "Chips": 1.0, "Energy drinks": 3.5, "Candy": 3.5}
+SCHOOL_BY_ITEM = {"ice_cream": 4.0, "hot_pocket": 0.4, "instant_noodles": 0.5, "frozen_pizza": 0.4, "salad": 0.2}
+SCHOOL_MULTIPLIER = {k: SCHOOL_BY_ITEM.get(k, SCHOOL_BY_CATEGORY.get(CATALOG[k][1])) for k in ITEMS}
 # "True" units per room-night used to simulate sales: (regular guest, school group)
 TRUE_RATES = {
     item: (ITEMS_PER_ROOM_NIGHT * SHARE[item], ITEMS_PER_ROOM_NIGHT * SHARE[item] * SCHOOL_MULTIPLIER[item])

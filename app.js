@@ -1,6 +1,6 @@
 // Same ordering rule as recommend() in forecast.py
 function plan(demo, regular, school, onHand) {
-  return demo.items.map(({ id, label, shelf, pack }) => {
+  return demo.items.map(({ id, label, shelf, pack, category }) => {
     const m = demo.model[id];
     const demand = Math.max(0, m.regular * regular + m.school * school);
     let target = demand ? Math.ceil(demand + demo.safety * m.sd) : 0;
@@ -10,7 +10,7 @@ function plan(demo, regular, school, onHand) {
     const daily = demand / 7;
     const stock = (onHand[id] || 0) + boxes * pack;
     return {
-      id, label, forecast: Math.round(demand), boxes, units: boxes * pack,
+      id, label, category, forecast: Math.round(demand), boxes, units: boxes * pack,
       boxDays: daily ? Math.round((pack / daily) * 10) / 10 : null,
       mayExpire: stock > daily * shelf || pack > daily * shelf,
     };
@@ -19,11 +19,25 @@ function plan(demo, regular, school, onHand) {
 
 if (typeof document !== 'undefined') {
   const $ = (id) => document.getElementById(id);
-  const rows = DEMO.items.map(({ id, label, pack, published }) => {
+  const rows = DEMO.items.map(({ id, label, pack, category }) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${label}<br><small>${pack} per box${published ? '' : '<br>demand estimated'}</small></td><td></td><td><input type="number" min="0" value="0" aria-label="${label} in stock"></td><td class="order"></td><td></td>`;
+    tr.innerHTML = `<td>${label}<br><small>${pack} per box</small></td><td></td><td><input type="number" min="0" value="0" aria-label="${label} in stock"></td><td class="order"></td><td></td>`;
     $('rows').append(tr);
-    return { id, tr, stock: tr.querySelector('input') };
+    return { id, tr, category, stock: tr.querySelector('input') };
+  });
+  $('favorites').innerHTML = DEMO.favorites
+    .map((f) => `<li><small>${f.category}</small><b>${f.label}</b><small>${f.sold} sold</small></li>`).join('');
+  const filters = ['All', ...new Set(DEMO.items.map((i) => i.category))];
+  filters.forEach((name) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = name;
+    b.setAttribute('aria-pressed', name === 'All');
+    b.addEventListener('click', () => {
+      [...$('filters').children].forEach((c) => c.setAttribute('aria-pressed', c === b));
+      rows.forEach((r) => { r.tr.hidden = name !== 'All' && r.category !== name; });
+    });
+    $('filters').append(b);
   });
   const update = () => {
     $('regularOut').textContent = $('regular').value;
