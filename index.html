@@ -11,28 +11,43 @@
  .note{background:#c9f06b;border-radius:10px;padding:10px 14px;font-size:14px}
  label{display:block;margin:18px 0 0;font-weight:600}
  input[type=range]{width:100%;accent-color:#0f3d2e}
- table{width:100%;border-collapse:collapse;margin-top:24px}
+ table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
  th,td{padding:9px 4px;border-bottom:1px solid #cfc9ba;text-align:right}
  th:first-child,td:first-child{text-align:left}
  td input{width:64px;padding:6px;font:inherit;text-align:right}
  td.order{font-weight:700;font-size:19px;color:#0f3d2e}
  small{color:#536159}
+ small.warn{color:#a3321f;font-weight:700}
+ td.order{white-space:nowrap}
+ td.order small{font-weight:400;font-size:13px}
+ @media(max-width:520px){main{padding:24px 10px 40px}table{font-size:13px}th,td{padding:8px 2px}td input{width:42px}td.order{font-size:15px}}
+ h2{font-size:18px;margin:28px 0 6px}
+ ul{padding-left:18px;font-size:14px}
+ a{color:#0f3d2e}
 </style>
 </head>
 <body>
 <main>
  <h1>Sundry demand forecaster</h1>
- <p class="note">Demo rebuild running on made-up sample data. No real business, guest or staff records.</p>
+ <p class="note">Demo rebuild. Sales history is simulated and scaled to published hotel averages. No real business, guest or staff records.</p>
  <p>Move the sliders to match next week's bookings. The suggested order changes with how many rooms are booked and who is staying.</p>
  <label for="regular">Regular-guest room-nights: <output id="regularOut"></output></label>
  <input id="regular" type="range" min="0" max="500" step="5" value="300">
  <label for="school">School-group room-nights: <output id="schoolOut"></output></label>
  <input id="school" type="range" min="0" max="200" step="5" value="0">
  <table>
-  <thead><tr><th>Item</th><th>Forecast</th><th>In stock</th><th>Order</th></tr></thead>
+  <thead><tr><th>Item</th><th>Forecast</th><th>Units in stock</th><th>Order</th><th>1 box lasts</th></tr></thead>
   <tbody id="rows"></tbody>
  </table>
- <p><small>Order = forecast plus a safety buffer, minus stock on hand. Items that expire within a week are capped at what can sell before they do, so top those up midweek.</small></p>
+ <p><small>Order = forecast plus a safety buffer, minus stock on hand, rounded up to whole boxes. Items that expire within a week are rounded down so they sell before they expire. If even one box would not sell in time, the order shows 0: buy a smaller pack or singles. "1 box lasts" is how long one box covers the forecast demand. "Could expire first" means one box, or the stock after ordering, would outlast its shelf life.</small></p>
+ <h2>Where the numbers come from</h2>
+ <ul>
+  <li>Pantry sales of $1.14 per occupied room: <a href="https://www.prnewswire.com/news-releases/impulsify-grab--go-retail-technology-helps-dimension-development-increase-the-value-of-their-portfolio-301170936.html">14-hotel report, 2020</a></li>
+  <li>About $5 per item, energy drinks 18% and candy 8% of sales: <a href="https://grabscango.com/hotel-lobby-market-guide/">GrabScanGo hotel market guide</a></li>
+  <li>Shelf lives: <a href="https://www.foodstoragecheck.com/food/ice-cream">ice cream</a> and <a href="https://www.foodstoragecheck.com/food/pizza">frozen pizza</a> (USDA FoodKeeper figures), <a href="https://www.nestleprofessional.us/sites/default/files/2021-11/pegnpr_20013_hotpockets_brochure_vfa2_hr2_0.pdf">Hot Pockets</a>, <a href="https://www.stilltasty.com/Fooditems/index/19065">energy drinks</a>, <a href="https://www.nissin.com/jp/customer/faq/67/">cup noodles</a>, <a href="https://www.crunchbar.com/faqs">candy</a>, <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">salads</a></li>
+  <li>Common box sizes: <a href="https://www.unileverfoodsolutions.us/product/ben-jerry-s-half-baked-8-x-16-oz-1-EN-879330.html">ice cream</a>, <a href="https://www.webstaurantstore.com/red-bull-8-4-oz-can-original-energy-drink-case/115REDBL8.html">energy drinks</a>, <a href="https://www.bjs.com/product/snickers-chocolate-candy-bars-peanut-full-size-48-ct186-oz/281079/">candy</a>, <a href="https://www.nestleprofessional.us/hot-pockets-pepperoni-pizza-sandwich-12-x-8-oz">Hot Pockets</a>, <a href="https://www.bjs.com/product/nissin-cup-noodles-chicken-flavor-ramen-noodle-soup-ready-in-minutes-cup-noodles-24-pk225-oz/3000000000001124104/">noodles</a>, <a href="https://www.webstaurantstore.com/red-baron-individually-wrapped-deep-dish-singles-pepperoni-pizza-5-12-case-case/878SCH73069.html">pizza</a>, <a href="https://www.gfsstore.com/products/827150/">salads</a></li>
+  <li><b>Estimates, with no published figure:</b> demand for ice cream, Hot Pockets, noodles, pizza and salads (an even split of the sales left over), everything about school groups, and the safety buffer.</li>
+ </ul>
 </main>
 <script src="model.js"></script>
 <script src="app.js"></script>

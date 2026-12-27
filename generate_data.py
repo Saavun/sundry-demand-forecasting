@@ -1,16 +1,30 @@
-"""Make a year of synthetic weekly sales. Every number here is invented."""
+"""Make a year of synthetic weekly sales, scaled to published hotel averages."""
 import csv
+import math
 import random
 from pathlib import Path
 
-from forecast import ITEMS
+from forecast import ITEMS, ITEMS_PER_ROOM_NIGHT, SHARE
 
-# Invented "true" units sold per room-night: (regular guest, school group)
-TRUE_RATES = {
-    "ice_cream": (0.08, 0.34), "energy_drink": (0.11, 0.38), "candy": (0.14, 0.52),
-    "hot_pocket": (0.19, 0.07), "instant_noodles": (0.16, 0.08),
-    "frozen_pizza": (0.13, 0.05), "salad": (0.09, 0.02),
+# No published figure exists for school groups, so these multipliers on the
+# regular-guest rate are estimates.
+SCHOOL_MULTIPLIER = {
+    "ice_cream": 4.0, "energy_drink": 3.5, "candy": 3.5, "hot_pocket": 0.4,
+    "instant_noodles": 0.5, "frozen_pizza": 0.4, "salad": 0.2,
 }
+# "True" units per room-night used to simulate sales: (regular guest, school group)
+TRUE_RATES = {
+    item: (ITEMS_PER_ROOM_NIGHT * SHARE[item], ITEMS_PER_ROOM_NIGHT * SHARE[item] * SCHOOL_MULTIPLIER[item])
+    for item in ITEMS
+}
+
+
+def poisson(rng, mean):
+    limit, k, p = math.exp(-mean), 0, rng.random()
+    while p > limit:
+        k += 1
+        p *= rng.random()
+    return k
 
 
 def rows(weeks=52, seed=7):
@@ -22,7 +36,7 @@ def rows(weeks=52, seed=7):
         for item in ITEMS:
             a, b = TRUE_RATES[item]
             expected = a * regular + b * school
-            row[item] = max(0, round(rng.gauss(expected, expected ** 0.5)))
+            row[item] = poisson(rng, expected)
         yield row
 
 
