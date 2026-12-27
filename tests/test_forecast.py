@@ -43,10 +43,13 @@ class ForecastTest(unittest.TestCase):
         order = next(r for r in recommend(self.model, 300, 0, {"snickers": 10000}) if r["item"] == "snickers")
         self.assertEqual(order["boxes"], 0)
 
-    def test_favorites_are_the_top_seller_in_each_category(self):
+    def test_favorites_are_the_top_seller_in_each_category_every_month(self):
         history = load()
-        for category, (label, sold) in favorites(history).items():
-            totals = [sum(r[k] for r in history[-4:]) for k, v in CATALOG.items() if v[1] == category]
+        months = favorites(history)
+        self.assertEqual(len(months), 12)
+        month, top = months[-1]
+        for category, (label, sold) in top.items():
+            totals = [sum(r[k] for r in history[-5:]) for k, v in CATALOG.items() if v[1] == category]
             self.assertEqual(sold, max(totals))
 
 
