@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from forecast import fit, load, recommend  # noqa: E402
+from forecast import CATALOG, favorites, fit, load, recommend  # noqa: E402
 from generate_data import TRUE_RATES  # noqa: E402
 
 
@@ -20,7 +20,7 @@ class ForecastTest(unittest.TestCase):
     def test_school_group_shifts_the_mix(self):
         base = {r["item"]: r["forecast"] for r in recommend(self.model, 3000, 0)}
         group = {r["item"]: r["forecast"] for r in recommend(self.model, 2000, 1000)}
-        self.assertGreater(group["candy"], base["candy"])
+        self.assertGreater(group["snickers"], base["snickers"])
         self.assertLess(group["hot_pocket"], base["hot_pocket"])
 
     def test_salads_never_exceed_what_sells_before_expiry(self):
@@ -37,11 +37,17 @@ class ForecastTest(unittest.TestCase):
         plan = {r["item"]: r for r in recommend(self.model, 300, 0, {"salad": 50})}
         self.assertTrue(plan["salad"]["may_expire"])
         self.assertFalse(plan["hot_pocket"]["may_expire"])
-        self.assertGreater(plan["candy"]["box_days"], 0)
+        self.assertGreater(plan["snickers"]["box_days"], 0)
 
     def test_stock_on_hand_is_subtracted(self):
-        order = next(r for r in recommend(self.model, 300, 0, {"candy": 10000}) if r["item"] == "candy")
+        order = next(r for r in recommend(self.model, 300, 0, {"snickers": 10000}) if r["item"] == "snickers")
         self.assertEqual(order["boxes"], 0)
+
+    def test_favorites_are_the_top_seller_in_each_category(self):
+        history = load()
+        for category, (label, sold) in favorites(history).items():
+            totals = [sum(r[k] for r in history[-4:]) for k, v in CATALOG.items() if v[1] == category]
+            self.assertEqual(sold, max(totals))
 
 
 if __name__ == "__main__":
