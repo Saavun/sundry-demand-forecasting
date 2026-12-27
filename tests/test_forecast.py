@@ -14,22 +14,34 @@ class ForecastTest(unittest.TestCase):
 
     def test_recovers_planted_rates(self):
         for item, (regular, school) in TRUE_RATES.items():
-            self.assertAlmostEqual(self.model[item]["regular"], regular, delta=0.03)
-            self.assertAlmostEqual(self.model[item]["school"], school, delta=0.08)
+            self.assertAlmostEqual(self.model[item]["regular"], regular, delta=0.01)
+            self.assertAlmostEqual(self.model[item]["school"], school, delta=0.03)
 
     def test_school_group_shifts_the_mix(self):
-        base = {r["item"]: r["order"] for r in recommend(self.model, 300, 0)}
-        group = {r["item"]: r["order"] for r in recommend(self.model, 200, 100)}
+        base = {r["item"]: r["forecast"] for r in recommend(self.model, 3000, 0)}
+        group = {r["item"]: r["forecast"] for r in recommend(self.model, 2000, 1000)}
         self.assertGreater(group["candy"], base["candy"])
         self.assertLess(group["hot_pocket"], base["hot_pocket"])
 
     def test_salads_never_exceed_what_sells_before_expiry(self):
         salad = next(r for r in recommend(self.model, 400, 0) if r["item"] == "salad")
-        self.assertLessEqual(salad["order"], salad["forecast"] * 4 / 7 + 1)
+        self.assertLessEqual(salad["units"], salad["forecast"] * 4 / 7 + 1)
+
+    def test_orders_are_whole_boxes_that_cover_demand(self):
+        for r in recommend(self.model, 300, 80):
+            self.assertEqual(r["units"], r["boxes"] * r["pack"])
+            if not r["short_dated"]:
+                self.assertGreaterEqual(r["units"], r["forecast"])
+
+    def test_box_life_and_expiry_flag(self):
+        plan = {r["item"]: r for r in recommend(self.model, 300, 0, {"salad": 50})}
+        self.assertTrue(plan["salad"]["may_expire"])
+        self.assertFalse(plan["hot_pocket"]["may_expire"])
+        self.assertGreater(plan["candy"]["box_days"], 0)
 
     def test_stock_on_hand_is_subtracted(self):
         order = next(r for r in recommend(self.model, 300, 0, {"candy": 10000}) if r["item"] == "candy")
-        self.assertEqual(order["order"], 0)
+        self.assertEqual(order["boxes"], 0)
 
 
 if __name__ == "__main__":
